@@ -2,7 +2,6 @@
 const themeToggle = document.getElementById('theme-toggle');
 const themeIcon = themeToggle.querySelector('i');
 const html = document.documentElement;
-const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxCiMGdjghLFb_Y0CUEEwX25lS4SDwNkKkQWzs_lFeGLHGc1XmjJIApv1utSZWLNipeZw/exec';
 
 function toggleTheme() {
   const currentTheme = html.getAttribute('data-theme');
@@ -25,33 +24,12 @@ if (savedTheme) {
 themeToggle.addEventListener('click', toggleTheme);
 
 
-const body = document.body;
-
-// Load saved theme from localStorage
-if (localStorage.getItem("dark-mode") === "enabled") {
-  body.classList.add("dark-mode");
-  themeToggle.innerHTML = '<i class="fas fa-moon"></i>'; // Change icon to moon
-}
-
-// Toggle theme on button click
-themeToggle.addEventListener("click", () => {
-  body.classList.toggle("dark-mode");
-
-  if (body.classList.contains("dark-mode")) {
-    localStorage.setItem("dark-mode", "enabled");
-    themeToggle.innerHTML = '<i class="fas fa-moon"></i>'; // Moon icon for dark mode
-  } else {
-    localStorage.setItem("dark-mode", "disabled");
-    themeToggle.innerHTML = '<i class="fas fa-sun"></i>'; // Sun icon for light mode
-  }
-});
-
-
 // Smooth scroll for navigation links with custom delay
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function (e) {
     e.preventDefault();
     const targetSection = document.querySelector(this.getAttribute('href'));
+    if (!targetSection) return;
 
     // Custom scroll duration in milliseconds (e.g., 1.5 seconds = 1500ms)
     const duration = 600;
@@ -175,9 +153,10 @@ document.querySelectorAll('section, .skill-category').forEach(element => {
 
 // Typing animation for roles
 const roles = [
-  "Civil Engineer",
-  "Robotics Engineer",
-  "Python Developer"
+  "AI & Data Science Fresher",
+  "Computer Vision",
+  "Data Analyst",
+  "AI / ML Engineer"
 ];
 
 let roleIndex = 0;
