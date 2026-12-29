@@ -1038,3 +1038,9 @@ body{background:var(--bg-color);color:var(--text-color)}
   .contact{padding:3rem 5%}
   .contact .contact-info,.contact .contact-form{padding:1.4rem}
 }
+
+/* VD logo soft glow */
+.logo{text-shadow:0 0 6px rgba(56,189,248,.45),0 0 14px rgba(79,70,229,.35),0 0 26px rgba(56,189,248,.22);transition:text-shadow .3s ease,transform .3s ease}
+.logo:hover{text-shadow:0 0 8px rgba(56,189,248,.65),0 0 20px rgba(79,70,229,.5),0 0 36px rgba(56,189,248,.35);transform:scale(1.04)}
+[data-theme="dark"] .logo{text-shadow:0 0 7px rgba(56,189,248,.75),0 0 16px rgba(56,189,248,.5),0 0 32px rgba(79,70,229,.45)}
+[data-theme="dark"] .logo:hover{text-shadow:0 0 10px rgba(56,189,248,.95),0 0 24px rgba(56,189,248,.7),0 0 44px rgba(79,70,229,.6)}
