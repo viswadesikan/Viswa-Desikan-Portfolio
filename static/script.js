@@ -9,6 +9,7 @@ function toggleTheme() {
   
   html.setAttribute('data-theme', newTheme);
   themeIcon.className = newTheme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+  themeToggle.setAttribute('aria-pressed', String(newTheme === 'dark'));
   
   // Save theme preference
   localStorage.setItem('theme', newTheme);
@@ -19,6 +20,7 @@ const savedTheme = localStorage.getItem('theme');
 if (savedTheme) {
   html.setAttribute('data-theme', savedTheme);
   themeIcon.className = savedTheme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+  themeToggle.setAttribute('aria-pressed', String(savedTheme === 'dark'));
 }
 
 themeToggle.addEventListener('click', toggleTheme);
@@ -151,7 +153,7 @@ document.querySelectorAll('section, .skill-category').forEach(element => {
 });
 
 
-// Typing animation for roles
+// Typing animation for roles: smooth type / pause / erase with a soft fade
 const roles = [
   "AI & Data Science Fresher",
   "Computer Vision",
@@ -159,47 +161,41 @@ const roles = [
   "AI / ML Engineer"
 ];
 
-let roleIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-let isWaiting = false;
+const roleElement = document.querySelector('.role-text');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function typeRole() {
-  const roleElement = document.querySelector('.role-text');
-  const currentRole = roles[roleIndex];
-  const typeSpeed = 100; // Base typing speed
-  const deleteSpeed = 50; // Deletion speed
-  const waitTime = 2000; // Time to wait before deleting
+if (roleElement && prefersReducedMotion) {
+  roleElement.textContent = roles[0];
+} else if (roleElement) {
+  let roleIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
 
-  if (isWaiting) {
-    setTimeout(() => {
-      isWaiting = false;
-      isDeleting = true;
-      typeRole();
-    }, waitTime);
-    return;
-  }
+  function typeRole() {
+    const currentRole = roles[roleIndex];
+    let delay;
 
-  if (isDeleting) {
-    charIndex--;
+    if (isDeleting) {
+      charIndex--;
+      delay = 32;
+    } else {
+      charIndex++;
+      delay = 68 + Math.random() * 45;
+    }
     roleElement.textContent = currentRole.substring(0, charIndex);
-    
-    if (charIndex === 0) {
+
+    if (!isDeleting && charIndex === currentRole.length) {
+      roleElement.classList.add('role-fade');
+      setTimeout(() => roleElement.classList.remove('role-fade'), 420);
+      isDeleting = true;
+      delay = 2100;
+    } else if (isDeleting && charIndex === 0) {
       isDeleting = false;
       roleIndex = (roleIndex + 1) % roles.length;
+      delay = 380;
     }
-  } else {
-    charIndex++;
-    roleElement.textContent = currentRole.substring(0, charIndex);
-    
-    if (charIndex === currentRole.length) {
-      isWaiting = true;
-    }
+    setTimeout(typeRole, delay);
   }
 
-  const speed = isDeleting ? deleteSpeed : typeSpeed;
-  setTimeout(typeRole, speed);
+  typeRole();
 }
-
-// Start the typing animation
-typeRole();
