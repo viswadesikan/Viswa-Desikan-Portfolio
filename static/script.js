@@ -3,16 +3,61 @@ const themeToggle = document.getElementById('theme-toggle');
 const themeIcon = themeToggle.querySelector('i');
 const html = document.documentElement;
 
-function toggleTheme() {
-  const currentTheme = html.getAttribute('data-theme');
-  const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-  
+function applyTheme(newTheme) {
   html.setAttribute('data-theme', newTheme);
   themeIcon.className = newTheme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
   themeToggle.setAttribute('aria-pressed', String(newTheme === 'dark'));
-  
-  // Save theme preference
   localStorage.setItem('theme', newTheme);
+}
+
+function toggleTheme() {
+  const currentTheme = html.getAttribute('data-theme');
+  const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Fallback: instant toggle (unsupported browser / reduced motion)
+  if (!document.startViewTransition || reduceMotion) {
+    applyTheme(newTheme);
+    return;
+  }
+
+  // Circle origin = centre of the toggle button
+  const rect = themeToggle.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const radius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  const toLight = newTheme === 'light';
+  html.classList.add(toLight ? 'theme-to-light' : 'theme-to-dark');
+
+  const transition = document.startViewTransition(() => applyTheme(newTheme));
+
+  transition.ready.then(() => {
+    const clip = [
+      `circle(0px at ${x}px ${y}px)`,
+      `circle(${radius}px at ${x}px ${y}px)`
+    ];
+    // Dark -> light: light theme opens up in an expanding circle from the toggle.
+    // Light -> dark: light theme closes back into the toggle (old view shrinks),
+    // revealing dark underneath.
+    document.documentElement.animate(
+      { clipPath: toLight ? clip : [...clip].reverse() },
+      {
+        duration: 650,
+        easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+        pseudoElement: toLight
+          ? '::view-transition-new(root)'
+          : '::view-transition-old(root)'
+      }
+    );
+  }).catch(() => {});
+
+  transition.finished.finally(() => {
+    html.classList.remove('theme-to-light', 'theme-to-dark');
+  });
 }
 
 // Load saved theme
