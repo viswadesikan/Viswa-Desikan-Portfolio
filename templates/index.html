@@ -15,12 +15,17 @@
     <meta name="theme-color" content="#4f46e5" />
     <link rel="icon" href="/static/favicon.ico" type="image/x-icon" />
     <link rel="manifest" href="/static/site.webmanifest" />
-    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="preload" href="/static/fonts/FlourishOrchestral-ExtraBold.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/static/styles.css?v=20261230-logo" />
+    <style>
+      @font-face { font-family: 'Flourish Orchestral'; src: url('/static/fonts/FlourishOrchestral-ExtraBold.ttf') format('truetype'); font-display: swap; }
+      .logo { font-family: 'Flourish Orchestral', cursive !important; font-size: 2.4rem !important; font-weight: 400 !important; }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-    <script type="module" src="/static/script.js"></script>
+    <script type="module" src="/static/script.js?v=20261230-logo"></script>
   </head>
 
   <body>
