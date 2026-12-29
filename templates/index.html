@@ -12,7 +12,7 @@
     <meta property="og:description" content="Immediate joiner skilled in Python, SQL, PyTorch/YOLO computer vision, Power BI and Excel. Based in Dharmapuri, Tamil Nadu, open to roles across India and remote." />
     <meta property="og:url" content="https://viswa-desikan-portfolio.onrender.com/" />
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#2563eb" />
+    <meta name="theme-color" content="#4f46e5" />
     <link rel="icon" href="/static/favicon.ico" type="image/x-icon" />
     <link rel="manifest" href="/static/site.webmanifest" />
     <link rel="stylesheet" href="/static/styles.css" />
@@ -61,7 +61,7 @@
           <span class="role-text" aria-hidden="true"></span>
           <span class="cursor" aria-hidden="true">|</span>
         </p>
-        <p class="hero-summary">B.Tech in Artificial Intelligence &amp; Data Science (Mahendra Engineering College, 2023–2026), based in Dharmapuri, Tamil Nadu. I build computer-vision models with Python and PyTorch and turn data into dashboards with SQL, Excel and Power BI.</p>
+        <p class="hero-summary">B.Tech in Artificial Intelligence &amp; Data Science (Honours)</p>
         <div class="cta-buttons">
           <a href="#contact" class="cta-button animate-fade-in">Get in Touch</a>
           <!-- TODO: refresh this Drive file with the latest tailored resume -->
@@ -260,6 +260,8 @@
       <h2>Get in Touch</h2>
       <div class="contact-content">
         <div class="contact-info">
+          <h3>Contact Information</h3>
+          <p class="contact-intro">Open to Data Scientist, Data Analyst, AI Engineer and AI/ML Engineer roles. Reach me directly or send a message.</p>
           <div class="contact-item">
             <i class="fas fa-envelope" aria-hidden="true"></i>
             <a href="mailto:viswadesikan@outlook.com" class="mail-button">viswadesikan@outlook.com</a>
@@ -279,12 +281,19 @@
           </div>
         </div>
         <form id="contact-form" class="contact-form" action="/contact" method="POST">
-          <label class="visually-hidden" for="contact-name">Your Name</label>
-          <input id="contact-name" type="text" name="name" placeholder="Your Name" required />
-          <label class="visually-hidden" for="contact-email">Your Email</label>
-          <input id="contact-email" type="email" name="email" placeholder="Your Email" required />
-          <label class="visually-hidden" for="contact-message">Your Message</label>
-          <textarea id="contact-message" name="message" placeholder="Your Message" required></textarea>
+          <h3>Send a Message</h3>
+          <div class="form-field">
+            <label for="contact-name">Your Name</label>
+            <input id="contact-name" type="text" name="name" placeholder="Your Name" autocomplete="name" required />
+          </div>
+          <div class="form-field">
+            <label for="contact-email">Your Email</label>
+            <input id="contact-email" type="email" name="email" placeholder="Your Email" autocomplete="email" required />
+          </div>
+          <div class="form-field">
+            <label for="contact-message">Your Message</label>
+            <textarea id="contact-message" name="message" placeholder="Your Message" required></textarea>
+          </div>
           <button type="submit" class="submit-button">Send Message</button>
         </form>
       </div>
