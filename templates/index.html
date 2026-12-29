@@ -1,78 +1,77 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
   <head>
-    <title>Viswa Desikan | Portfolio</title>
-    <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/static/site.webmanifest">
-    <meta name="description" content="Viswa Desikan's portfolio showcasing skills, experience, and projects.">
-    <meta name="keywords" content="Viswa Desikan, portfolio, web developer, software engineer, projects, skills, experience">
-    <meta name="author" content="Viswa Desikan">
-    <meta name="theme-color" content="#ffffff">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Viswa Desikan">
-    <meta name="application-name" content="Viswa Desikan">
-    <meta name="msapplication-config" content="browserconfig.xml">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-tap-highlight" content="no">
-    <meta name="theme-color" content="#ffffff">
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Viswa Desikan | AI &amp; Data Science Fresher</title>
+    <meta name="description" content="Viswa Desikan — B.Tech Artificial Intelligence & Data Science fresher from Dharmapuri, Tamil Nadu. Python, SQL, PyTorch, Ultralytics YOLO, Power BI and Excel. Immediate joiner targeting Data Scientist, Data Analyst, AI Engineer and AI/ML Engineer roles across India and remote." />
+    <meta name="keywords" content="Viswa Desikan, AI Engineer, ML Engineer, Data Analyst, Data Scientist, Python, SQL, PyTorch, YOLO, Computer Vision, Power BI, Excel" />
+    <meta name="author" content="Viswa Desikan" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Viswa Desikan | AI & Data Science Fresher" />
+    <meta property="og:description" content="Immediate joiner skilled in Python, SQL, PyTorch/YOLO computer vision, Power BI and Excel. Based in Dharmapuri, Tamil Nadu, open to roles across India and remote." />
+    <meta property="og:url" content="https://viswa-desikan-portfolio.onrender.com/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#2563eb" />
+    <link rel="icon" href="/static/favicon.ico" type="image/x-icon" />
+    <link rel="manifest" href="/static/site.webmanifest" />
     <link rel="stylesheet" href="/static/styles.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.cdnfonts.com/css/flourish-orchestral" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
     <script type="module" src="/static/script.js"></script>
   </head>
-  
-  
+
   <body>
-    <nav class="navbar">
-      <div class="logo">VD</div>
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="logo" aria-label="Viswa Desikan">VD</div>
       <div class="nav-right">
         <div class="nav-links">
-          <a href="#home" class="active">
-            <i class="fas fa-home"></i> <span>Home</span>
-          </a>
-          <a href="#about">
-            <i class="fas fa-user"></i> <span>About</span>
-          </a>
-          <a href="#skills">
-            <i class="fas fa-cogs"></i> <span>Skills</span>
-          </a>
-          <a href="#experience">
-            <i class="fas fa-briefcase"></i> <span>Experience</span>
-          </a>
-          <a href="#projects">
-            <i class="fas fa-code"></i> <span>Projects</span>
-          </a>
-          <a href="#contact">
-            <i class="fas fa-envelope"></i> <span>Contact</span>
-          </a>
+          <a href="#home" class="active"><i class="fas fa-home" aria-hidden="true"></i> <span>Home</span></a>
+          <a href="#about"><i class="fas fa-user" aria-hidden="true"></i> <span>About</span></a>
+          <a href="#skills"><i class="fas fa-cogs" aria-hidden="true"></i> <span>Skills</span></a>
+          <a href="#projects"><i class="fas fa-code" aria-hidden="true"></i> <span>Projects</span></a>
+          <a href="#experience"><i class="fas fa-briefcase" aria-hidden="true"></i> <span>Experience</span></a>
+          <a href="#education"><i class="fas fa-graduation-cap" aria-hidden="true"></i> <span>Education</span></a>
+          <a href="#contact"><i class="fas fa-envelope" aria-hidden="true"></i> <span>Contact</span></a>
         </div>
-        <button id="theme-toggle" class="theme-toggle">
-          <i class="fas fa-sun"></i>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <i class="fas fa-sun" aria-hidden="true"></i>
         </button>
       </div>
     </nav>
-    
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash-messages" role="status">
+          {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
 
     <section id="home" class="hero">
       <div class="hero-content">
         <div class="profile-container">
-          <img src="/static/Viswa1.jpg" alt="Viswa Desikan" class="profile-image animate-fade-in">
+          <img src="/static/Viswa1.jpg" alt="Portrait of Viswa Desikan" class="profile-image animate-fade-in" />
         </div>
+        <p class="availability-badge"><span class="availability-dot" aria-hidden="true"></span> Immediate joiner · Open to work across India &amp; remote</p>
         <h1 class="animate-text">Hi, I'm <span class="highlight">Viswa Desikan</span></h1>
-        <p class="subtitle">
-          <span class="role-text"></span>
-          <span class="cursor">|</span>
+        <p class="subtitle" aria-label="AI and Data Science fresher, Computer Vision, Data Analyst">
+          <span class="role-text" aria-hidden="true"></span>
+          <span class="cursor" aria-hidden="true">|</span>
         </p>
-        <a href="#contact" class="cta-button animate-fade-in">Get in Touch</a>
-        <a href="https://drive.google.com/file/d/1itqFW8VEsGfwT8wvr_Asg1Vml8fMh2Od/view?usp=drive_link" class="cta-button animate-fade-in">Download CV</a>
+        <p class="hero-summary">B.Tech in Artificial Intelligence &amp; Data Science (Mahendra Engineering College, 2023–2026), based in Dharmapuri, Tamil Nadu. I build computer-vision models with Python and PyTorch and turn data into dashboards with SQL, Excel and Power BI.</p>
+        <div class="cta-buttons">
+          <a href="#contact" class="cta-button animate-fade-in">Get in Touch</a>
+          <!-- TODO: refresh this Drive file with the latest tailored resume -->
+          <a href="https://drive.google.com/file/d/1itqFW8VEsGfwT8wvr_Asg1Vml8fMh2Od/view?usp=drive_link" class="cta-button animate-fade-in" target="_blank" rel="noopener">Download CV</a>
+        </div>
+        <div class="social-links hero-social">
+          <a href="https://github.com/viswadesikan" class="social-link" target="_blank" rel="noopener" aria-label="Viswa Desikan on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/viswa-desikan" class="social-link" target="_blank" rel="noopener" aria-label="Viswa Desikan on LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+          <a href="mailto:viswadesikan@outlook.com" class="social-link" aria-label="Email Viswa Desikan"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
       </div>
     </section>
 
@@ -80,7 +79,8 @@
       <h2>About Me</h2>
       <div class="about-content">
         <div class="about-text">
-          <p>I'm a passionate developer with expertise in building modern web applications. With 5 years of experience, I specialize in creating responsive and user-friendly interfaces.</p>
+          <p>I'm an AI &amp; Data Science fresher from Dharmapuri, Tamil Nadu, with a B.Tech in Artificial Intelligence &amp; Data Science from Mahendra Engineering College (Autonomous), 2023–2026. My interests are computer vision and data analysis: I trained a YOLO object-detection model for road-damage detection, built Excel dashboards analysing millions of dollars in sales, and developed NLP and IoT projects through hackathons.</p>
+          <p>I'm targeting Data Scientist, Data Analyst, AI Engineer and AI/ML Engineer roles across India and remote, and I'm comfortable with on-site roles. As an immediate joiner and a quick learner, I'm ready to contribute from day one. I speak English and Tamil.</p>
         </div>
       </div>
     </section>
@@ -89,68 +89,43 @@
       <h3>Technical Skills</h3>
       <div class="skills-grid">
         <div class="skill-category">
-          <h4>Frontend</h4>
+          <h4>Languages</h4>
           <div class="skills">
-            <span class="skill-item" data-level="50"><i class="fab fa-html5"></i>HTML5</span>
-            <span class="skill-item" data-level="50"><i class="fab fa-css3-alt"></i>CSS3</span>
-            <span class="skill-item" data-level="40"><i class="fab fa-js"></i>JavaScript</span>
+            <span class="skill-item"><i class="fab fa-python" aria-hidden="true"></i>Python</span>
+            <span class="skill-item"><i class="fas fa-database" aria-hidden="true"></i>SQL</span>
+            <span class="skill-item"><i class="fab fa-java" aria-hidden="true"></i>Java</span>
           </div>
         </div>
-        
         <div class="skill-category">
-          <h4>Backend</h4>
+          <h4>Data &amp; BI</h4>
           <div class="skills">
-            <span class="skill-item" data-level="60"><i class="fab fa-node-js"></i>Java</span>
-            <span class="skill-item" data-level="80"><i class="fab fa-python"></i>Python</span>
-            <span class="skill-item" data-level="80"><i class="fab fa-java"></i>Java</span>
-            <span class="skill-item" data-level="75"><i class="fas fa-database"></i>SQL</span>
+            <span class="skill-item">Pandas</span>
+            <span class="skill-item">NumPy</span>
+            <span class="skill-item">Matplotlib</span>
+            <span class="skill-item">Seaborn</span>
+            <span class="skill-item">Excel PivotTables &amp; Dashboards</span>
+            <span class="skill-item">Power BI</span>
+            <span class="skill-item">EDA &amp; Data Cleaning</span>
+            <span class="skill-item">KPI Analysis</span>
+            <span class="skill-item">Databricks</span>
           </div>
         </div>
-        
         <div class="skill-category">
-          <h4>Tools & Others</h4>
+          <h4>AI / Computer Vision / NLP</h4>
           <div class="skills">
-            <span class="skill-item" data-level="88"><i class="fab fa-git-alt"></i>Git</span>
-            <span class="skill-item" data-level="60"><i class="fas fa-robot"></i>ROS</span>
-            <span class="skill-item" data-level="80"><i class="fab fa-linux"></i>Linux</span>
+            <span class="skill-item">PyTorch</span>
+            <span class="skill-item">Ultralytics YOLO</span>
+            <span class="skill-item">Computer Vision</span>
+            <span class="skill-item">NLP</span>
+            <span class="skill-item">Sentiment Analysis</span>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="experience" class="experience">
-      <h2>Professional Experience</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-content">
-            <div class="date">Present</div>
-            <h3>Content Writer Intern</h3>
-            <h4>Matics Academy</h4>
-            <p>Currently working as a content writer intern, creating engaging and informative content.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-content">
-            <div class="date">3 Months</div>
-            <h3>Data Manager</h3>
-            <h4>Datacorp Traffic Pvt LTD</h4>
-            <ul>
-              <li>Managed daily operations and workflow efficiency</li>
-              <li>Optimized data management processes</li>
-              <li>Improved operational efficiency through streamlined workflows</li>
-            </ul>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-content">
-            <div class="date">2 Months</div>
-            <h3>Chief Site Civil Engineer</h3>
-            <h4>SMS Infra Build</h4>
-            <ul>
-              <li>Successfully handled 3 major projects</li>
-              <li>Supervised construction sites and managed teams</li>
-              <li>Ensured project completion within deadlines</li>
-            </ul>
+        <div class="skill-category">
+          <h4>Tools &amp; IoT</h4>
+          <div class="skills">
+            <span class="skill-item"><i class="fab fa-git-alt" aria-hidden="true"></i>Git</span>
+            <span class="skill-item"><i class="fab fa-github" aria-hidden="true"></i>GitHub</span>
+            <span class="skill-item">Blynk IoT</span>
           </div>
         </div>
       </div>
@@ -159,35 +134,126 @@
     <section id="projects" class="projects">
       <h2>My Projects</h2>
       <div class="project-grid">
-        <div class="project-card">
-          <h3>Visionlink</h3>
-          <p>An application that connects a smartphone camera to a PC with AI-based video enhancement built with Android studio </p>
+        <article class="project-card">
+          <h3>AI Pothole Detector</h3>
+          <p>Real-time road-damage detection: converted Supervisely annotations to YOLO-format labels, validated train/validation/test splits, trained and analysed a YOLO26n baseline model and its validation metrics.</p>
+          <div class="tech-tags"><span>Python</span><span>PyTorch</span><span>Ultralytics YOLO</span><span>Computer Vision</span></div>
           <div class="project-links">
-            <a href="#" class="project-link">GitHub</a>
+            <a href="https://github.com/viswadesikan/AI-Pothole-Detector" class="project-link" target="_blank" rel="noopener">GitHub</a>
           </div>
-        </div>
-        <div class="project-card">
-          <h3>Herbvista</h3>
-          <p>A mobile app for homemade herbal medicines and holistic wellness, built with React and Firebase.</p>
+        </article>
+        <article class="project-card">
+          <h3>Sample Superstore Dashboard</h3>
+          <p>End-to-end Excel dashboard with PivotTables and KPI cards analysing sales performance.</p>
+          <p class="project-metrics">$2.29M revenue · 9,994 orders · 793 customers</p>
+          <div class="tech-tags"><span>Excel</span><span>PivotTables</span><span>KPI Analysis</span><span>Data Visualization</span></div>
           <div class="project-links">
-            <a href="#" class="project-link">GitHub</a>
+            <a href="https://github.com/viswadesikan/Sample-superstore-Dashboard" class="project-link" target="_blank" rel="noopener">GitHub</a>
           </div>
-        </div>
-        <div class="project-card">
+        </article>
+        <article class="project-card">
+          <h3>AI Psychiatrist</h3>
+          <p>Mental-health support platform using NLP and sentiment analysis, with personalised therapy suggestions and context-aware responses.</p>
+          <div class="tech-tags"><span>Python</span><span>NLP</span><span>Sentiment Analysis</span><span>Machine Learning</span></div>
+          <div class="project-links">
+            <a href="https://github.com/viswadesikan/AI_Psycho" class="project-link" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <h3>Zepto Sales Analysis</h3>
+          <p>Excel-based sales analysis of Zepto product data, exploring patterns to support business decisions.</p>
+          <div class="tech-tags"><span>Excel</span><span>Data Analysis</span><span>Sales Analysis</span></div>
+          <div class="project-links">
+            <a href="https://github.com/viswadesikan/Zepto-Sales-Analysis" class="project-link" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+        <article class="project-card">
           <h3>RecTrade</h3>
-          <p>E-waste pickup web app with rewards, impact tracking, and an AI chatbot. Promotes recycling through points and eco-friendly redemptions.</p>
+          <p>E-waste pickup platform with rewards, impact tracking and an AI chatbot, promoting recycling through points and eco-friendly redemptions. Best Team at a 24-hour hackathon.</p>
+          <div class="tech-tags"><span>Web App</span><span>AI Chatbot</span><span>Hackathon</span></div>
           <div class="project-links">
-            <a href="https://github.com/hkharikarthikeyan/ecoaiversion2" class="project-link">GitHub</a>
+            <a href="https://github.com/viswadesikan/RecTrade" class="project-link" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <h3>HerbVista</h3>
+          <p>App for homemade herbal medicines and holistic wellness. Won 2nd Place at a 16-hour hackathon.</p>
+          <div class="tech-tags"><span>Mobile App</span><span>Hackathon</span></div>
+        </article>
+        <article class="project-card">
+          <h3>Eco Robot</h3>
+          <p>Remote-operated waste-segregation robot with low-latency Wi-Fi control, built with robotics and IoT.</p>
+          <div class="tech-tags"><span>Robotics</span><span>IoT</span><span>Blynk</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="experience">
+      <h2>Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="date">Dec 2024 – Aug 2025</div>
+            <h3>Web Developer Intern</h3>
+            <h4>Yellow Matics</h4>
+            <ul>
+              <li>Wrote technical articles</li>
+              <li>Optimised website UI</li>
+              <li>Worked on SEO</li>
+            </ul>
           </div>
         </div>
-        <div class="project-card">
-          <h3>Virtual AI Psychiatrist</h3>
-          <p>Built an AI-powered chatbot for mental health counseling using NLP and emotion detection.</p>
-          <div class="project-links">
-            <a href="https://github.com/viswadesikan/AI_Psycho.git" class="project-link">GitHub</a>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="date">Jun 2022 – Aug 2022</div>
+            <h3>Data Manager</h3>
+            <h4>Datacorp Traffic Pvt Ltd</h4>
+            <ul>
+              <li>Managed daily workflow data</li>
+              <li>Maintained data accuracy and consistency</li>
+            </ul>
           </div>
         </div>
       </div>
+    </section>
+
+    <section id="education" class="experience education">
+      <h2>Education</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="date">2023 – 2026</div>
+            <h3>B.Tech — Artificial Intelligence &amp; Data Science</h3>
+            <h4>Mahendra Engineering College (Autonomous), Namakkal, Tamil Nadu</h4>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="date">2020 – 2022</div>
+            <h3>Diploma — Civil Engineering</h3>
+            <h4>Government Polytechnic College, Palacode, Tamil Nadu</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements" class="projects achievements">
+      <h2>Achievements</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <h3><i class="fas fa-trophy" aria-hidden="true"></i> HerbVista — 2nd Place</h3>
+          <p>16-hour hackathon.</p>
+        </article>
+        <article class="project-card">
+          <h3><i class="fas fa-award" aria-hidden="true"></i> RecTrade — Best Team</h3>
+          <p>24-hour hackathon.</p>
+        </article>
+        <article class="project-card">
+          <h3><i class="fas fa-users" aria-hidden="true"></i> Ainnovat-2k25 Organizer</h3>
+          <p>Organised the Ainnovat-2k25 hackathon.</p>
+        </article>
+      </div>
+      <p class="languages">Languages: English · Tamil</p>
     </section>
 
     <section id="contact" class="contact">
@@ -195,38 +261,37 @@
       <div class="contact-content">
         <div class="contact-info">
           <div class="contact-item">
-            <i class="fas fa-envelope"></i>
-            <a href="mailto:viswadesikan@outlook.com" class="mail-button">
-              viswadesikan@outlook.com
-            </a>
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <a href="mailto:viswadesikan@outlook.com" class="mail-button">viswadesikan@outlook.com</a>
           </div>
           <div class="contact-item">
-            <i class="fas fa-phone"></i>
-            <a href="tel:+916382538389" class="phone-button">
-              +91 63825 38389
-            </a>
+            <i class="fas fa-phone" aria-hidden="true"></i>
+            <a href="tel:+916382538389" class="phone-button">+91 63825 38389</a>
           </div>
           <div class="contact-item">
-            <i class="fas fa-map-marker-alt"></i>
-            <span>Dharmapuri, Tamil nadu, India</span>
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <span>Dharmapuri, Tamil Nadu, India</span>
           </div>
           <div class="social-links">
-            <a href="https://github.com/viswadesikan" class="social-link"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/viswa-desikan/" class="social-link"><i class="fab fa-linkedin"></i></a>
-            <a href="https://x.com/viswa_desikan" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="https://github.com/viswadesikan" class="social-link" target="_blank" rel="noopener" aria-label="Viswa Desikan on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/viswa-desikan" class="social-link" target="_blank" rel="noopener" aria-label="Viswa Desikan on LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+            <a href="https://x.com/viswa_desikan" class="social-link" target="_blank" rel="noopener" aria-label="Viswa Desikan on X"><i class="fab fa-twitter" aria-hidden="true"></i></a>
           </div>
         </div>
-        <form id="contact-form" class="contact-form"action="/contact" method="POST">
-          <input type="text" name="name" placeholder="Your Name" required>
-          <input type="email" name="email" placeholder="Your Email" required>
-          <textarea name="message" placeholder="Your Message" required></textarea>
+        <form id="contact-form" class="contact-form" action="/contact" method="POST">
+          <label class="visually-hidden" for="contact-name">Your Name</label>
+          <input id="contact-name" type="text" name="name" placeholder="Your Name" required />
+          <label class="visually-hidden" for="contact-email">Your Email</label>
+          <input id="contact-email" type="email" name="email" placeholder="Your Email" required />
+          <label class="visually-hidden" for="contact-message">Your Message</label>
+          <textarea id="contact-message" name="message" placeholder="Your Message" required></textarea>
           <button type="submit" class="submit-button">Send Message</button>
         </form>
+      </div>
     </section>
-    
 
     <footer>
-      <p>&copy; 2025 Viswa Desikan. All rights reserved.</p>
+      <p>&copy; 2026 Viswa Desikan. All rights reserved.</p>
     </footer>
   </body>
 </html>
